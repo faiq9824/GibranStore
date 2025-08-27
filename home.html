@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gibran Store</title>
+  <!-- Import Google Font Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <meta name="description" content="Gibran Store - Jasa pembuatan logo, banner, desain, dan paket stiker anime dengan harga terjangkau.">
+<meta name="keywords" content="Gibran Store, logo anime, desain, jasa desain murah, banner apk, stiker anime">
+<link rel="icon" href="ppgibran.jpg" type="image/x-icon">
+  <style>
+    :root {
+      --brand:#6a73ff;
+      --brand2:#9c8bff;
+      --ink:#111827;
+      --muted:#6b7280;
+      --bg:#fff;
+      --border:#e5e7eb;
+      --backdrop:rgba(0,0,0,.45);
+    }
+    body {
+      margin:0; 
+      font-family: "Poppins", sans-serif;
+      background:#fafafa; 
+      color:var(--ink);
+    }
+
+    /* Navbar */
+    .topbar {
+      position:sticky; 
+      top:0; 
+      z-index:50;
+      display:flex; 
+      align-items:center; 
+      justify-content:space-between;
+      height:60px; 
+      padding:0 16px;
+      background:linear-gradient(90deg,var(--brand),var(--brand2));
+      color:#fff;
+    }
+    .brand {
+      display:flex; 
+      align-items:center; 
+      gap:8px;
+      font-weight:600;
+      text-transform:uppercase;
+      text-decoration: none;
+      letter-spacing: 3px;
+      color:#f3f4f6;
+    }
+    .brand span {
+      background:#fff; 
+      color:var(--brand);
+      padding:4px 8px; 
+      border-radius:6px;
+      font-weight:700; 
+      font-size:14px;
+    }
+    .icon-btn {
+      background:none; 
+      border:0; 
+      color:#fff;
+      cursor:pointer;
+      font-size:26px;
+    }
+
+    /* Drawer */
+    .drawer {
+      position:fixed; 
+      inset:0; 
+      z-index:100; 
+      pointer-events:none;
+    }
+    .drawer[data-open="true"] { pointer-events:auto; }
+    .drawer .backdrop {
+    background: transparent !important;
+    }
+    }
+    .drawer[data-open="true"] .backdrop { opacity:1; }
+    .drawer .panel {
+      position:absolute; 
+      left:0; top:0; bottom:0;
+      width:260px; 
+      background:#1f1f2e;
+      transform:translateX(-100%); 
+      transition:transform .3s ease;
+      box-shadow:2px 0 8px rgba(0,0,0,.4);
+      display:flex; 
+      flex-direction:column;
+      color:#fff;
+    }
+    .drawer[data-open="true"] .panel { transform:none; }
+
+    .panel-header {
+      padding:16px; 
+      font-weight:600; 
+      font-size:18px;
+      border-bottom:1px solid rgba(255,255,255,.1);
+      background:linear-gradient(90deg,var(--brand),var(--brand2));
+      color:#fff;
+    }
+    .menu a {
+      display:flex; 
+      align-items:center; 
+      gap:10px;
+      padding:14px 18px;
+      text-decoration:none; 
+      color:#eee;
+      border-bottom:1px solid rgba(255,255,255,.05);
+      font-weight:500;
+      transition:background .2s;
+    }
+    .menu a:hover { 
+      background:rgba(255,255,255,.08); 
+    }
+    .center-box {
+  display: flex;
+  justify-content: center; 
+  align-items: center;  
+  min-height: 100vh;      
+  padding: 20px;
+}
+.price-list {
+  list-style: none; 
+  margin: 0;
+  padding: 0;
+}
+
+.price-list li {
+  display: flex; 
+  justify-content: space-between; 
+  padding: 6px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.price-list .price {
+  font-weight: 600;
+  color: #6a73ff;
+  text-align: right;
+}
+
+.navbar .container-fluid {
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+}
+
+.navbar .container-fluid img {
+  margin-right: 10px;
+}
+
+.navbar .container-fluid {
+  line-height: 2;
+}
+
+
+.topbar {
+  padding: 8px 12px;
+}
+
+.icon-btn {
+  font-size: 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.brand-logo {
+  border-radius: 50%;
+  margin-right: 10px;
+  display: inline-block;
+  vertical-align: middle; 
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: inline-block;
+  vertical-align: middle; 
+}
+
+.btn-close-custom {
+  background: none;
+  border: none;
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  color: #333; 
+}
+
+.btn-close-custom:hover {
+  color: red;   
+}
+
+/* Drawer panel */
+.drawer {
+  position: fixed;
+  top: 0;
+  left: -300px; /* posisi awal tersembunyi */
+  width: 300px;
+  height: 100%;
+  background-color: #fff;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.drawer[data-open="true"] {
+  left: 0; /* muncul */
+}
+
+
+.drawer .panel {
+  width: 100%;
+}
+
+/* Panel header */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+/* Tombol close */
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  line-height: 1;
+}
+
+
+.menu a:hover {
+  color: #007bff;
+}
+
+#testimoni {
+  max-width: 600px; 
+  margin: 40px auto; 
+  position: relative;
+  
+}
+
+.testimoni-wrapper {
+  max-width: 700px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Biar gambar rapi */
+#testimoni img {
+height: 100%;
+  width: 100%;
+}
+
+
+.price-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.price-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px dashed #ccc;
+  font-size: 1rem;
+}
+
+.price-list li span:last-child {
+  font-weight: 600;
+  color: #0d6efd;
+}
+
+.pack-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pack-list li {
+  margin: 4px 0;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.card img {
+  max-width: 400px;  
+  width: 100%; 
+  height: auto;      
+  margin: 0 auto;   
+  display: block;
+}
+
+footer .sosmed img {
+  width: 40px;
+  height: 40px;
+  border-radius: 3px;
+  margin: 0 5px;
+}
+/* Animasi fade-in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  animation: fadeIn 1s ease-in-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="topbar">
+  <div class="container-fluid d-flex align-items-center">
+    <!-- Tombol hamburger -->
+    <button class="icon-btn me-2" id="btn-open">&#9776;</button>
+
+    <!-- Logo + nama -->
+    <img src="ppgibran.jpg" alt="Logo" width="45" height="45" class="brand-logo me-2">
+    <span class="brand-name">Gibran Store</span>
+  </div>
+</header>
+
+<!-- Drawer -->
+<aside class="drawer" id="drawer" data-open="false">
+  <div class="backdrop" id="backdrop" tabindex="-1"></div>
+
+  <nav class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+    <div class="panel-header">
+      <h2 id="panel-title">MENU</h2>
+      <!-- tombol X custom -->
+      <button type="button" class="btn-close-custom" id="btn-close" aria-label="Tutup menu">&times;</button>
+    </div>
+
+    <div class="menu">
+      <a href="#testimoni">Testimoni</a>
+      <a href="https://chat.whatsapp.com/DcHXb3PMzBLEQOWr4UVdf9?mode=ems_copy_t" target="blank">Grup WhatsApp</a>
+      <a href="https://whatsapp.com/channel/0029VbB2VfB4SpkMpAHN432u"target="blank">Saluran WhatsApp</a>
+      <a href="https://wa.me/6283133650323" target="blank">Contact admin</a>
+      <a href="https://www.roblox.com/share?code=10af7b020f1b39449572ca1e9a80ebf9&type=Server" target="blank">Private server (GAG)</a>
+    </div>
+  </nav>
+</aside>
+
+<!-- Card Pricelist -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h2 class="text-center mb-4">💎 Pricelist Gibran Store</h2>
+      
+      <ul class="list-group list-group-flush mb-3">
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Banner Apk</span><span class="fw-bold text-primary">1k</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Logo Anime Chibi</span><span class="fw-bold text-primary">2k</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Logo Anime</span><span class="fw-bold text-primary">3k</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Logo Top Up / Design Game</span><span class="fw-bold text-primary">2k</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Logo Anime QR</span><span class="fw-bold text-primary">2k</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Logo Anime Testi</span><span class="fw-bold text-primary">1k</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Pricelist Apk Premium</span><span class="fw-bold text-primary">2k</span>
+        </li>
+      </ul>
+
+      <h3 class="mt-4 mb-3 text-center">✨ Paket Pack (Logo + Stiker)</h3>
+      <ul>
+        <li>Mahiru Sinna</li>
+        <li>Alya Chibi</li>
+        <li>Roronoa Zoro</li>
+        <li>Miku</li>
+        <li>Karakter Kawaii Chibi</li>
+        <li>Boy x Kurumi</li>
+        <li>Cid Kagenou</li>
+        <li>Eren Yaeger</li>
+        <li>Hoshino Ai</li>
+        <li>Tenka</li>
+        <li>Sakamoto days</li>
+        <li>Dll...</li>
+      </ul>
+
+      <p class="note text-center mt-3">
+        📩 Minat? <code>hubungi</code> langsung ya~
+      </p>
+
+      <div class="text-center mt-3">
+        <a href="https://wa.me/6283133650323" 
+           class="btn btn-primary btn-lg" 
+           target="_blank">
+           💬 Pesan Sekarang via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Preview -->
+<div class="card shadow-sm text-center my-5 mx-auto" id="carouselpreview" style="max-width: 600px;">
+  <div class="card-body">
+    <h3 class="mb-3">📷 Preview</h3>
+    <div id="carouselPreview" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="prev1.jpg" class="img-fluid rounded shadow-sm mx-auto d-block" style="max-width:400px;">
+        </div>
+        <div class="carousel-item">
+          <img src="prev2.jpg" class="img-fluid rounded shadow-sm mx-auto d-block" style="max-width:400px;">
+        </div>
+        <div class="carousel-item">
+          <img src="prev3.jpg" class="img-fluid rounded shadow-sm mx-auto d-block" style="max-width:400px;">
+        </div>
+      </div>
+          <!-- Control panah -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselPreview" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselPreview" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+    </div>
+  </div>
+</div>
+
+  
+  <!-- Card QRIS -->
+<div class="card shadow-sm text-center my-5 mx-auto" id="qris" style="max-width: 600px;">
+  <div class="card-body">
+      <h3 class="mb-3">💳 Pembayaran QRIS</h3>
+      <img src="qris.jpg" class="img-fluid rounded shadow-sm mx-auto d-block" alt="QRIS" loading="lazy" style="max-width: 400px;">
+    </div>
+  </div>
+
+  
+<!-- Testimoni -->
+<div class="card shadow-sm text-center my-5 mx-auto" id="testimoni" style="max-width: 600px;">
+  <div class="card-body">
+    <h3 class="mb-3">✔️ Testimoni</h3>
+    <img src="testi.jpg" 
+         class="img-fluid rounded shadow-sm mx-auto d-block" 
+         alt="Testimoni" 
+         loading="lazy" 
+         style="max-width: 400px;">
+  </div>
+</div>
+
+<!--Footer-->
+<footer style="background:#1a1a1a; color:white; text-align:center; padding:20px; margin-top:40px;">
+  <p>Copyright &copy; 2025 Gibran Store<br></p>
+  <p>Desain cepat, harga murah, kualitas mantap</p>
+
+  <div class="sosmed">
+    <p>
+  <a href="https://wa.me/6283133650323"><img src="wasap.jpg" style="width:40px; height:40px; border-radius:3px; margin:0 5px;"></a> |
+  <a href="https://www.tiktok.com/@yuzzzganszz7?_t=ZS-8zDiRonaNkX&_r=1"><img src="tt.jpg" style="width:40px; height:40px; border-radius:3px; margin:0 5px;"></a> |
+  <a href="https://www.instagram.com/_raxzz7?igsh=YzljYTk1ODg3Zg=="><img src="ig.jpg" style="width:40px; height:40px; border-radius:3px; margin:0 5px;"></a> 
+</p>
+  </div>
+
+     <a href="contact.html" style="color:#ccc; margin:0 10px;">Contact</a>
+</footer>
+
+<style>
+  .pricelist {
+    padding:40px 20px;
+    max-width:800px;
+    margin:auto;
+    font-family:"Poppins",sans-serif;
+  }
+  .pricelist h2 {
+    text-align:center;
+    margin-bottom:20px;
+    font-size:24px;
+    color:#6a73ff;
+  }
+  .items {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:30px;
+  }
+  .pricelist h3 {
+    margin:20px 0 10px;
+    font-size:20px;
+    color:#333;
+  }
+  .pricelist ul {
+    list-style: "⭐ ";
+    padding-left:20px;
+    margin-bottom:20px;
+  }
+  .note {
+    text-align:center;
+    color:#666;
+    margin-top:20px;
+  }
+  .note code {
+    background:#f4f4f4;
+    padding:2px 6px;
+    border-radius:6px;
+  }
+</style>
+
+  <script>
+const drawer   = document.getElementById('drawer');
+const backdrop = document.getElementById('backdrop');
+const btnClose = document.getElementById('btn-close');
+const btnOpen  = document.getElementById('btn-open');
+
+function openDrawer() {
+  drawer.classList.add('open');
+  drawer.dataset.open = 'true';
+  btnOpen?.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  drawer.classList.remove('open');
+  drawer.dataset.open = 'false';
+  btnOpen?.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+btnOpen.addEventListener('click', () => {
+  const isOpen = drawer.classList.contains('open');
+  if (isOpen) closeDrawer(); else openDrawer();
+});
+
+btnClose?.addEventListener('click', closeDrawer);
+backdrop?.addEventListener('click', closeDrawer);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+});
+  </script>
+</body>
+</html>
